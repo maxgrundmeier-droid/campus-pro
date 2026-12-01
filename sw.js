@@ -27,8 +27,11 @@ self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const scope = self.registration.scope;
   // href aus der App ("/maengel/x") relativ zum Unterpfad (z. B. /campus-pro/) auflösen
-  const path = String((event.notification.data && event.notification.data.url) || '/').replace(/^\/+/, '');
-  const target = new URL(path, scope).href;
+  const raw = String((event.notification.data && event.notification.data.url) || '/');
+  // Nur einfache App-Pfade zulassen, nie fremde Adressen
+  const path = /^\/[A-Za-z0-9/_-]*$/.test(raw) ? raw.replace(/^\/+/, '') : '';
+  let target = new URL(path, scope).href;
+  if (!target.startsWith(scope)) target = scope;
   event.waitUntil(
     (async () => {
       const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
