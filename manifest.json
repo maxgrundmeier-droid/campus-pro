@@ -6,8 +6,8 @@
   "start_url": "/campus-pro/",
   "scope": "/campus-pro/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#fbf6ef",
+  "theme_color": "#fbf6ef",
   "icons": [
     {
       "src": "/campus-pro/icon-192.png",
